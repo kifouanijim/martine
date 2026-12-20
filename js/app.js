@@ -359,7 +359,7 @@ function pageBooking() {
         <a class="btn" target="_blank" href="https://wa.me/${WHATSAPP}?text=${msg}">Réserver via WhatsApp</a></div>`;
       return;
     }
-    box.innerHTML = `<iframe title="Calendrier de réservation" src="https://cal.com/${CAL_USERNAME}/${current.slug}?embed=true&layout=month_view&theme=light"></iframe>`;
+    box.innerHTML = `<iframe title="Calendrier de réservation" src="https://cal.com/${CAL_USERNAME}/${current.slug}?embed=true&layout=month_view&theme=dark"></iframe>`;
   };
   $("#services").onclick = (e) => {
     const b = e.target.closest(".service"); if (!b) return;

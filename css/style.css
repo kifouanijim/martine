@@ -1,14 +1,21 @@
-/* ===== NEW HAIR — Direction artistique =====
-   Noir / ivoire / or doux, typographie serif élégante + sans-serif en capitales espacées */
+/* ===== NEWHAIR — Direction artistique =====
+   Fond marron, textes écru / beige / blanc. Changez les couleurs ici :
+   --bg (fond principal), --bg-soft (encadrés), --bg-deep (bandeaux foncés),
+   --ink (texte écru), --beige (texte secondaire), --white (blanc). */
 :root {
-  --black: #0d0d0d;
-  --ink: #1c1c1c;
-  --ivory: #f7f3ee;
-  --sand: #e9e1d6;
-  --gold: #b89a6a;
-  --grey: #8a8580;
-  --line: #e3ddd5;
-  --sale: #9e2b25;
+  --bg: #3d2a20;
+  --bg-soft: #4a3428;
+  --bg-deep: #2b1e17;
+  --white: #ffffff;
+  --beige: #dcc7a6;
+  --black: #241812;
+  --ink: #f2ead9;
+  --ivory: #f2ead9;
+  --sand: #e8d9bf;
+  --gold: #d9bf94;
+  --grey: #bcaa8f;
+  --line: rgba(242, 234, 217, .18);
+  --sale: #eaa898;
   --serif: "Bodoni Moda", "Didot", Georgia, serif;
   --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --max: 1320px;
@@ -337,3 +344,64 @@ footer .logo-word { font-size: 12px; color: var(--ivory); padding-left: 0; }
 .card-visual { position: relative; overflow: hidden; }
 .main-img .ph { position: absolute; inset: 0; }
 @media (max-width: 760px) { .card-visual { overflow: visible; } }
+
+/* ===== Thème marron : fond marron, textes écru / beige / blanc ===== */
+body { background: var(--bg); color: var(--ink); }
+header.site { background: var(--bg); }
+.announce { background: var(--bg-deep); color: var(--beige); }
+.dropdown { background: var(--bg-deep); border-color: var(--line); }
+.cart-count { background: var(--beige); color: var(--bg-deep); }
+
+.btn, .btn.light { background: var(--ivory); color: var(--bg-deep); border-color: var(--ivory); }
+.btn:hover, .btn.light:hover { background: transparent; color: var(--ivory); }
+.btn.outline { background: transparent; color: var(--ivory); border-color: var(--ivory); }
+.btn.outline:hover { background: var(--ivory); color: var(--bg-deep); }
+
+.hero-split { background: var(--bg-deep); }
+.hero-split p { color: var(--beige); }
+.hero-img { background: var(--bg-deep); }
+.hero-img img { object-fit: cover; object-position: center 45%; }
+
+.card-media { background: var(--bg-soft); }
+.badge { background: var(--ivory); color: var(--bg-deep); }
+.badge.sale { background: #8e3b2e; color: var(--white); }
+.badge.new { background: var(--bg-deep); color: var(--ivory); }
+.badge.out { background: #6b5a4c; color: var(--ivory); }
+.quick-add { background: rgba(43, 30, 23, .92); color: var(--ivory); }
+.quick-add:hover { background: var(--ivory); color: var(--bg-deep); }
+.quick-add[disabled] { background: rgba(43, 30, 23, .92); color: var(--grey); }
+
+.editorial-text { background: var(--bg-soft); }
+.editorial-text p, .editorial-list { color: var(--beige); }
+.editorial-price { color: var(--white) !important; }
+.usp { background: var(--bg-deep); color: var(--ivory); }
+.usp p { color: var(--grey); }
+.infos { background: var(--bg-deep); }
+.poster { border-color: var(--line); }
+
+.newsletter { background: var(--bg-soft); }
+.newsletter form { border-bottom-color: var(--ivory); }
+.newsletter input { color: var(--ivory); }
+.newsletter input::placeholder, .field input::placeholder { color: var(--grey); }
+.newsletter small { color: var(--grey); }
+footer.site { background: var(--bg-deep); color: var(--beige); }
+.payments { border-top-color: var(--line); }
+.payments .pay span { border-color: var(--line); }
+
+.drawer { background: var(--bg); color: var(--ink); }
+.toast { background: var(--ivory); color: var(--bg-deep); }
+.page-hero { background: var(--bg-soft); }
+.chip.active, .chip:hover { background: var(--ivory); color: var(--bg-deep); border-color: var(--ivory); }
+select { background: var(--bg-soft); color: var(--ink); border-color: var(--line); }
+
+.thumbs .ph.active { outline-color: var(--ivory); }
+.installments { background: var(--bg-soft); color: var(--beige); }
+.swatch:hover { border-color: var(--ivory); }
+.swatch.active { background: var(--ivory); color: var(--bg-deep); border-color: var(--ivory); }
+.acc-body { color: var(--beige); }
+.acc-body b { color: var(--white); font-weight: 500; }
+
+.field input, .field textarea { background: var(--bg-soft); color: var(--ink); border-color: var(--line); }
+.field input:focus, .field textarea:focus { border-color: var(--ivory); }
+.service:hover, .service.active { border-color: var(--ivory); }
+.cal-empty { background: var(--bg-soft); }
