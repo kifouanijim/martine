@@ -9,7 +9,7 @@
   --grey: #8a8580;
   --line: #e3ddd5;
   --sale: #9e2b25;
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --serif: "Bodoni Moda", "Didot", Georgia, serif;
   --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
   --max: 1320px;
 }
@@ -90,7 +90,7 @@ section { padding: 90px 0; }
 /* Grille produits */
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px 20px; }
 .card { position: relative; }
-.card-media { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--ivory); }
+.card-media { display: block; position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--ivory); }
 .card-media .ph { position: absolute; inset: 0; transition: opacity .5s, transform .8s; }
 .card-media .ph.alt { opacity: 0; }
 .card:hover .ph.alt { opacity: 1; }
@@ -280,3 +280,60 @@ select { font-family: inherit; font-size: 13px; padding: 9px 12px; border: 1px s
 .field input:focus, .field textarea:focus { border-color: var(--black); }
 .field-row { display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; }
 .btn[disabled] { opacity: .6; cursor: wait; }
+
+/* ===== Identité NEWHAIR ===== */
+.logo { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; letter-spacing: 0; }
+.logo-mark { font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: -.01em; }
+.logo-word { font-family: var(--serif); font-size: 10px; letter-spacing: .5em; margin-top: 4px; padding-left: .5em; }
+footer .logo { align-items: flex-start; }
+footer .logo-mark { font-size: 44px; color: var(--ivory); }
+footer .logo-word { font-size: 12px; color: var(--ivory); padding-left: 0; }
+
+/* Accueil : bannière en deux colonnes */
+.hero-split { display: grid; grid-template-columns: 1fr 1fr; min-height: 86vh; padding: 0; place-items: stretch; text-align: left; background: var(--black); animation: none; }
+.hero-split::after { display: none; }
+.hero-split .hero-content { display: flex; flex-direction: column; justify-content: center; padding: 60px 7vw; }
+.hero-split h1 { font-size: clamp(42px, 6vw, 88px); }
+.hero-split p { margin: 24px 0 34px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn.ghost { background: transparent; color: var(--ivory); border-color: rgba(247,243,238,.5); }
+.btn.ghost:hover { background: var(--ivory); color: var(--black); }
+.hero-note { margin-top: 30px !important; color: var(--gold) !important; font-size: 11px !important; }
+.hero-img { position: relative; overflow: hidden; }
+.hero-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+
+/* Photos dans les visuels */
+.ph { position: relative; overflow: hidden; }
+.ph img { z-index: 1; }
+.editorial-price { font-family: var(--serif); font-size: 56px; line-height: 1; margin: 0 0 12px !important; color: var(--ink) !important; }
+.editorial-list { margin: 0 0 32px 18px; color: #5a5550; }
+.editorial-list li { margin-bottom: 6px; }
+
+/* Affiches infos */
+.infos { background: var(--black); color: var(--ivory); }
+.infos .section-head h2 { color: var(--ivory); }
+.posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.poster { display: block; aspect-ratio: 2/3; overflow: hidden; border: 1px solid #222; }
+.poster img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.poster:hover img { transform: scale(1.03); }
+.lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,.9); display: grid; place-items: center; padding: 30px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-height: 92vh; max-width: 100%; width: auto; }
+.lightbox .close { position: absolute; top: 14px; right: 22px; color: #fff; font-size: 40px; }
+
+@media (max-width: 1000px) {
+  .hero-split { grid-template-columns: 1fr; }
+  .hero-img { min-height: 70vh; order: -1; }
+  .posters { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .logo-mark { font-size: 24px; }
+  .logo-word { font-size: 8px; }
+  .posters { gap: 8px; }
+}
+.hero-split { min-height: min(86vh, 880px); }
+.hero-img { background: #0b0b0b; }
+.hero-img img { object-fit: contain; object-position: center; }
+.card-visual { position: relative; overflow: hidden; }
+.main-img .ph { position: absolute; inset: 0; }
+@media (max-width: 760px) { .card-visual { overflow: visible; } }

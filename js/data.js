@@ -14,9 +14,9 @@ const SUBCATS = { virgin: "Virgin Hair", raw: "Raw Hair" };
 const LENGTHS = ["14\"", "16\"", "18\"", "20\"", "22\"", "24\"", "26\""];
 
 const PRODUCTS = [
-  { id: "alba", name: "Alba", cat: "perruques", sub: "virgin", texture: "Lisse", price: 289, compareAt: 349, isNew: true, rating: 4.9, reviews: 64,
+  { id: "alba", name: "Alba", cat: "perruques", sub: "virgin", texture: "Body Wave", images: ["images/p18.jpg","images/p16.jpg"], price: 289, compareAt: 349, isNew: true, rating: 4.9, reviews: 64,
     colors: ["#2b211b", "#0e0b0a"], options: { Longueur: LENGTHS.slice(0, 5), Densité: ["180 %", "200 %", "250 %"], Lace: ["5x5 HD", "13x4 HD"] }, extras: [0, 30, 60, 90, 120] },
-  { id: "celeste", name: "Céleste", cat: "perruques", sub: "raw", texture: "Body Wave", price: 459, isNew: true, rating: 5, reviews: 38,
+  { id: "celeste", name: "Céleste", cat: "perruques", sub: "raw", texture: "Body Wave · Wispy", images: ["images/p17.jpg","images/p02.jpg"], price: 459, isNew: true, rating: 5, reviews: 38,
     colors: ["#5b3a26", "#1c130e"], options: { Longueur: LENGTHS.slice(1), Densité: ["200 %", "250 %"], Lace: ["13x4 HD", "13x6 HD"] }, extras: [0, 40, 80, 120, 160, 200] },
   { id: "noor", name: "Noor", cat: "perruques", sub: "virgin", texture: "Bob lisse", price: 185, compareAt: 220, rating: 4.8, reviews: 112,
     colors: ["#1a1411", "#3d2c22"], options: { Longueur: ["10\"", "12\"", "14\""], Densité: ["180 %", "200 %"], Lace: ["5x5 HD", "13x4 HD"] }, extras: [0, 20, 40] },
@@ -24,11 +24,11 @@ const PRODUCTS = [
     colors: ["#a26b3c", "#4a2e1a"], options: { Longueur: LENGTHS.slice(2), Densité: ["200 %", "250 %"], Lace: ["13x4 HD"] }, extras: [0, 30, 60, 90, 120] },
   { id: "rubis", name: "Rubis", cat: "perruques", sub: "raw", texture: "Lisse · Bordeaux", price: 520, rating: 5, reviews: 19,
     colors: ["#6b1d24", "#2a0b0e"], options: { Longueur: LENGTHS.slice(2), Densité: ["200 %", "250 %"], Lace: ["13x6 HD"] }, extras: [0, 40, 80, 120, 160] },
-  { id: "sahel", name: "Sahel", cat: "perruques", sub: "raw", texture: "Kinky Curly", price: 398, compareAt: 455, rating: 4.7, reviews: 51,
+  { id: "sahel", name: "Sahel", cat: "perruques", sub: "raw", texture: "Layered · Frange rideau", images: ["images/p03.jpg","images/p01.jpg"], price: 398, compareAt: 455, rating: 4.7, reviews: 51,
     colors: ["#3a281d", "#120d0a"], options: { Longueur: LENGTHS.slice(0, 5), Densité: ["200 %", "250 %"], Lace: ["5x5 HD", "13x4 HD"] }, extras: [0, 30, 60, 90, 120] },
   { id: "ivoire", name: "Ivoire", cat: "perruques", sub: "virgin", texture: "Blond 613", price: 412, rating: 4.8, reviews: 22,
     colors: ["#dcc39a", "#9a7a4e"], options: { Longueur: LENGTHS.slice(1, 6), Densité: ["180 %", "200 %"], Lace: ["13x4 HD"] }, extras: [0, 35, 70, 105, 140] },
-  { id: "onyx", name: "Onyx", cat: "perruques", sub: "raw", texture: "Water Wave", price: 545, rating: 4.9, reviews: 9, soldOut: true,
+  { id: "onyx", name: "Onyx", cat: "perruques", sub: "raw", texture: "Layered Wave", images: ["images/p01.jpg","images/p17.jpg"], price: 545, rating: 4.9, reviews: 9, soldOut: true,
     colors: ["#0f0c0b", "#2c2420"], options: { Longueur: LENGTHS.slice(3), Densité: ["250 %"], Lace: ["13x6 HD"] }, extras: [0, 50, 100, 150] },
 
   { id: "bundle-virgin-lisse", name: "Virgin Lisse", cat: "bundles", sub: "virgin", texture: "Lot de 3 mèches", price: 165, rating: 4.8, reviews: 88,
@@ -70,7 +70,7 @@ const SHIPPING_COST = 9.9;
 const CAL_USERNAME = "";
 const SERVICES = [
   { slug: "pose-perruque", name: "Pose de perruque", duration: "1h30", price: 60, desc: "Pose lace HD, collage ou glueless, coiffage inclus." },
-  { slug: "customisation", name: "Customisation", duration: "2h", price: 50, desc: "Plucking, décoloration des nœuds, découpe de la lace." },
+  { slug: "customisation", name: "Customisation perruque", duration: "1h", price: 25, desc: "Décoloration des nœuds + customisation de la tulle, avec ou sans naija hairline." },
   { slug: "coloration", name: "Coloration perruque", duration: "3h", price: 90, desc: "Coloration sur mesure, balayage, ombré." },
   { slug: "installation-complete", name: "Formule complète", duration: "3h30", price: 120, desc: "Customisation + pose + coiffage. Notre best-seller." },
   { slug: "entretien", name: "Entretien & revitalisation", duration: "1h30", price: 45, desc: "Lavage, soin profond, remise en forme de la perruque." },

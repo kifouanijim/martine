@@ -1,5 +1,5 @@
 /* ===== NEW HAIR — logique du site ===== */
-const BRAND = "New Hair";
+const BRAND = "NEWHAIR";
 const eur = (n) => n.toLocaleString("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: n % 1 ? 2 : 0 });
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -28,8 +28,8 @@ function badge(p) {
 }
 function card(p) {
   return `<article class="card">
-    <a href="product.html?id=${p.id}" class="card-media">${badge(p)}${ph(p, 0)}${ph(p, 1, "alt")}</a>
-    <button class="quick-add" data-add="${p.id}" ${p.soldOut ? "disabled" : ""}>${p.soldOut ? "Rupture de stock" : p.options ? "Choisir les options" : "Ajouter au panier"}</button>
+    <div class="card-visual"><a href="product.html?id=${p.id}" class="card-media">${badge(p)}${ph(p, 0)}${ph(p, 1, "alt")}</a>
+    <button class="quick-add" data-add="${p.id}" ${p.soldOut ? "disabled" : ""}>${p.soldOut ? "Rupture de stock" : p.options ? "Choisir les options" : "Ajouter au panier"}</button></div>
     <div class="card-info">
       <a href="product.html?id=${p.id}" class="card-title">${p.name}</a>
       <div class="card-sub">${p.texture || ""}</div>
@@ -47,12 +47,12 @@ const ICON = {
 function layout() {
   document.body.insertAdjacentHTML("afterbegin", `
   <div class="announce caps"><div class="announce-track">
-    <span>Livraison offerte dès ${FREE_SHIPPING} €</span><span>Paiement sécurisé PayPal</span>
-    <span>Expédition sous 24/48h</span><span>Nouvelle collection disponible</span></div></div>
+    <span>Commandes ouvertes du 5 au 15 de chaque mois</span><span>Nombre de commandes limité · premier arrivé, premier servi</span>
+    <span>Livraison Colissimo suivie · France, Europe & international</span><span>Carte bancaire · PayPal · Virement</span></div></div>
   <header class="site">
     <div class="container header-inner">
       <div><button class="burger" aria-label="Menu">${ICON.menu}</button></div>
-      <a href="index.html" class="logo">New Hair<small>Perruques · Bundles</small></a>
+      <a href="index.html" class="logo" aria-label="NEWHAIR, accueil"><span class="logo-mark">NH.</span><span class="logo-word">NEWHAIR.</span></a>
       <div class="header-icons">
         <a href="collection.html" aria-label="Rechercher">${ICON.search}</a>
         <a href="#" aria-label="Compte">${ICON.user}</a>
@@ -75,14 +75,16 @@ function layout() {
 
   document.body.insertAdjacentHTML("beforeend", `
   <section class="newsletter"><div class="container">
-    <div class="section-head" style="margin:0"><span class="caps">Le cercle New Hair</span><h2>Restons connectées</h2></div>
+    <div class="section-head" style="margin:0"><span class="caps">Le cercle NEWHAIR</span><h2>Restons connectées</h2></div>
     <p>-10 % sur votre première commande et un accès en avant-première aux nouvelles collections.</p>
     <form id="nl"><input type="email" required placeholder="Votre adresse e-mail"><button>S'inscrire</button></form>
     <small>En vous inscrivant, vous acceptez de recevoir nos e-mails. Désinscription possible à tout moment.</small>
   </div></section>
   <footer class="site" id="contact"><div class="container">
     <div class="footer-grid">
-      <div><div class="logo">New Hair</div><p class="footer-quote">« La perruque comme une seconde nature. »</p>
+      <div><div class="logo"><span class="logo-mark">NH.</span><span class="logo-word">NEWHAIR.</span></div>
+        <p class="footer-quote">Tissages · Extensions · Beauté capillaire</p>
+        <p class="caps" style="font-size:10px;color:var(--gold);margin-bottom:14px">Beauté · Qualité · Durabilité</p>
         <p>Instagram : @newhair<br><a href="https://wa.me/${WHATSAPP}" target="_blank">WhatsApp : +${WHATSAPP}</a></p></div>
       <div><h4>Boutique</h4><ul><li><a href="collection.html?c=perruques">Perruques</a></li><li><a href="collection.html?c=bundles">Bundles</a></li>
         <li><a href="collection.html?c=closures">Closures & Frontals</a></li><li><a href="collection.html?c=accessoires">Accessoires</a></li></ul></div>
@@ -90,7 +92,7 @@ function layout() {
       <div><h4>Légal</h4><ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGV</a></li><li><a href="#">Livraison & retours</a></li><li><a href="#">Confidentialité</a></li></ul></div>
     </div>
     <div class="payments"><span>© ${new Date().getFullYear()} ${BRAND}</span>
-      <div class="pay"><span>VISA</span><span>MASTERCARD</span><span>CB</span><span>PAYPAL</span></div></div>
+      <div class="pay"><span>VISA</span><span>MASTERCARD</span><span>CB</span><span>AMEX</span><span>PAYPAL</span><span>VIREMENT</span></div></div>
   </div></footer>
   <div class="overlay"></div>
   <aside class="drawer" aria-label="Panier">
@@ -216,7 +218,8 @@ function checkoutForm(lines, ship, grand) {
       <p class="caps">Commande enregistrée</p>
       <p>Votre référence : <b>${ref}</b><br>Dernière étape : réglez <b>${eur(grand)}</b> avec PayPal.<br>
       <small>Indiquez la référence <b>${ref}</b> dans la note du paiement.</small></p>
-      <a class="btn" href="${link}" target="_blank" rel="noopener">Payer ${eur(grand)} avec PayPal</a></div>`;
+      <a class="btn" href="${link}" target="_blank" rel="noopener">Payer ${eur(grand)} avec PayPal</a>
+      <p style="margin-top:18px"><small>Vous préférez le virement ? <a style="text-decoration:underline" target="_blank" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Bonjour, je souhaite régler ma commande " + ref + " par virement.")}">Demandez-nous le RIB sur WhatsApp</a>.</small></p></div>`;
     $$(".cart-count").forEach((x) => (x.textContent = 0));
     $(".cart-count-text").textContent = 0;
   };
@@ -227,7 +230,12 @@ function toast(msg) { const t = $(".toast"); t.textContent = msg; t.classList.ad
 
 /* ---------- Pages ---------- */
 function pageHome() {
-  $("#new-grid").innerHTML = PRODUCTS.filter((p) => p.cat === "perruques").slice(0, 8).map(card).join("");
+  $("#new-grid").innerHTML = PRODUCTS.filter((p) => p.cat === "perruques")
+    .sort((a, b) => !!b.images - !!a.images).slice(0, 8).map(card).join("");
+  const lb = $("#lightbox");
+  $$(".poster").forEach((b) => (b.onclick = () => { $("img", lb).src = b.dataset.full; $("img", lb).alt = $("img", b).alt; lb.hidden = false; }));
+  lb.onclick = (e) => { if (e.target.tagName !== "IMG") lb.hidden = true; };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.hidden = true; });
   $("#acc-grid").innerHTML = PRODUCTS.filter((p) => p.cat === "accessoires").map(card).join("");
 }
 
@@ -271,8 +279,9 @@ function pageProduct() {
       <div class="swatches">${vals.map((v, i) => `<button class="swatch ${i ? "" : "active"}" data-k="${k}" data-v="${v}">${v}</button>`).join("")}</div></div>`;
   }).join("") : "";
   $("#crumb").innerHTML = `<a href="index.html">Accueil</a> / <a href="collection.html?c=${p.cat}">${CATEGORIES[p.cat].name}</a> / ${p.name}`;
+  const shots = p.images ? p.images.map((_, i) => i) : [0, 1];
   $("#pdp").innerHTML = `
-    <div class="gallery"><div class="thumbs">${[0, 1, 0, 1].map((i, n) => ph(p, i, n ? "" : "active")).join("")}</div>
+    <div class="gallery"><div class="thumbs">${shots.map((i) => ph(p, i, i ? "" : "active")).join("")}</div>
       <div class="main-img">${badge(p)}${ph(p, 0)}</div></div>
     <div class="pdp-info">
       <span class="caps" style="color:var(--gold)">${CATEGORIES[p.cat].name}${p.sub ? " · " + SUBCATS[p.sub] : ""}</span>
@@ -280,7 +289,7 @@ function pageProduct() {
       <div id="pdp-price"></div>${stars(p)}
       <div class="installments" id="inst"></div>
       ${opts}
-      <div class="stock ${p.soldOut ? "out" : ""}">${p.soldOut ? "Rupture de stock — réassort prochainement" : "En stock, expédiée sous 24/48h"}</div>
+      <div class="stock ${p.soldOut ? "out" : ""}">${p.soldOut ? "Rupture de stock — réassort prochainement" : "Confectionnée avec soin · envoi Colissimo suivi"}</div>
       <div class="pdp-actions">
         <div class="qty"><button id="qm">−</button><span id="qv">1</span><button id="qp">+</button></div>
         <button class="btn" id="add" ${p.soldOut ? "disabled" : ""}>${p.soldOut ? "Rupture de stock" : "Ajouter au panier"}</button>
@@ -293,14 +302,25 @@ function pageProduct() {
         ${p.cat !== "accessoires" ? `<div class="acc"><button>Caractéristiques</button><div class="acc-body"><div><ul>
           <li>Texture : ${p.texture}</li><li>Cheveux 100 % humains ${p.sub === "raw" ? "raw" : "vierges"}</li>
           <li>Peut être lissée, bouclée et colorée</li><li>Bonnet respirant ajustable + élastique</li><li>Durée de vie : 1 à 3 ans selon l'entretien</li></ul></div></div></div>` : ""}
-        <div class="acc"><button>Entretien</button><div class="acc-body"><div>Lavez avec un shampooing sans sulfate, à l'eau tiède. Séchez à plat, utilisez un protecteur de chaleur avant tout coiffage. Rangez sur une tête en polystyrène ou dans son sachet en satin.</div></div></div>
-        <div class="acc"><button>Livraison & retours</button><div class="acc-body"><div>Expédition sous 24/48h, livraison suivie en 2 à 4 jours ouvrés. Offerte dès ${FREE_SHIPPING} €. Retours acceptés sous 14 jours si la lace n'a pas été coupée et le produit non porté.</div></div></div>
+        <div class="acc"><button>Nos conseils d'entretien</button><div class="acc-body"><div><ul>
+          <li><b>Lavage doux :</b> shampooing adapté aux cheveux et perruques, à l'eau tiède. Évitez les lavages trop fréquents.</li>
+          <li><b>Hydratation :</b> soin sans rinçage sur les longueurs et les pointes.</li>
+          <li><b>Démêlage :</b> peigne à dents larges, en commençant par les pointes.</li>
+          <li><b>Chaleur modérée :</b> protecteur thermique avant fer à lisser ou à boucler.</li>
+          <li><b>Protection :</b> bonnet en satin ou en soie la nuit.</li>
+          <li><b>Rangement :</b> sur un support pour garder sa forme.</li></ul></div></div></div>
+        <div class="acc"><button>Paiement & expédition</button><div class="acc-body"><div><ul>
+          <li><b>Paiement :</b> carte bancaire (Visa, Mastercard, American Express), PayPal ou virement. Commande validée dès réception du paiement.</li>
+          <li><b>France :</b> Colissimo / Lettre suivie, 2 à 4 jours ouvrés.</li>
+          <li><b>Europe :</b> Colissimo International, 4 à 7 jours ouvrés.</li>
+          <li><b>Hors Europe :</b> Colissimo International, 7 à 14 jours ouvrés.</li>
+          <li>Un numéro de suivi vous est envoyé par e-mail dès l'expédition.</li></ul></div></div></div>
       </div>
     </div>`;
   const refresh = () => {
     const u = unitPrice(p, sel);
     $("#pdp-price").innerHTML = priceHtml(p, u - p.price);
-    $("#inst").innerHTML = `Paiement sécurisé avec <b>PayPal</b>, ou commandez via <b>WhatsApp</b>.`;
+    $("#inst").innerHTML = `Paiement par <b>carte bancaire</b>, <b>PayPal</b> ou <b>virement</b>. Votre commande est validée dès réception du paiement.`;
   };
   $$(".swatch").forEach((b) => (b.onclick = () => {
     sel[b.dataset.k] = b.dataset.v;
@@ -310,7 +330,7 @@ function pageProduct() {
   }));
   $$(".thumbs .ph").forEach((t, i) => (t.onclick = () => {
     $$(".thumbs .ph").forEach((x) => x.classList.toggle("active", x === t));
-    $(".main-img .ph").outerHTML = ph(p, i % 2);
+    $(".main-img .ph").outerHTML = ph(p, shots[i]);
   }));
   $$(".acc button").forEach((b) => (b.onclick = () => b.parentElement.classList.toggle("open")));
   $("#qm").onclick = () => { qty = Math.max(1, qty - 1); $("#qv").textContent = qty; };
