@@ -311,8 +311,8 @@ function pageProduct() {
           <li><b>Rangement :</b> sur un support pour garder sa forme.</li></ul></div></div></div>
         <div class="acc"><button>Paiement & expédition</button><div class="acc-body"><div><ul>
           <li><b>Paiement :</b> carte bancaire (Visa, Mastercard, American Express), PayPal ou virement. Commande validée dès réception du paiement.</li>
-          <li><b>France :</b> Colissimo / Lettre suivie, 2 à 4 jours ouvrés.</li>
-          <li><b>Europe :</b> Colissimo International, 4 à 7 jours ouvrés.</li>
+          <li><b>France :</b> Colissimo, Lettre suivie et avec signature, 24 à 72 h en métropole.</li>
+          <li><b>Europe :</b> Colissimo International et Lettre suivie, 5 à 10 jours.</li>
           <li><b>Hors Europe :</b> Colissimo International, 7 à 14 jours ouvrés.</li>
           <li>Un numéro de suivi vous est envoyé par e-mail dès l'expédition.</li></ul></div></div></div>
       </div>
