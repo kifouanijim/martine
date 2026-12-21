@@ -360,7 +360,7 @@ header.site { background: var(--bg); }
 .hero-split { background: var(--bg-deep); }
 .hero-split p { color: var(--beige); }
 .hero-img { background: var(--bg-deep); }
-.hero-img img { object-fit: cover; object-position: center 12%; }
+.hero-img img { object-fit: cover; object-position: center 45%; }
 .editorial .ph img { object-position: center 20%; }
 
 .card-media { background: var(--bg-soft); }
